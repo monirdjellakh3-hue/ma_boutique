@@ -1,8 +1,25 @@
 import { formatPrix } from "../utils/format";
 
-const ProductCard = ({ titre, prix, image, remise, stock, onAjouter }) => {
+const ProductCard = ({
+  titre,
+  prix,
+  image,
+  remise,
+  stock,
+  estFavori,
+  onBasculerFavori,
+  onAjouter,
+}) => {
   return (
     <article className="carte">
+      <button
+        className={estFavori ? "coeur coeur--actif" : "coeur"}
+        onClick={onBasculerFavori}
+        aria-label="Ajouter aux favoris"
+      >
+        {estFavori ? "♥" : "♡"}
+      </button>
+
       <img className="carte__image" src={image} alt={titre} />
 
       <div className="carte__badges">
