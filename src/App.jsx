@@ -4,12 +4,14 @@ import Footer from "./components/Footer.jsx";
 import Section from "./components/Section.jsx";
 import ProductList from "./components/ProductList.jsx";
 import Panier from "./components/Panier.jsx";
-import produits from "./data/produits.js";
+import CategoryFilter from "./components/CategoryFilter.jsx";
+import produits, { categories } from "./data/produits.js";
 import "./App.css";
 
 const App = () => {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
+  const [categorie, setCategorie] = useState("tous");
 
   const ajouterAuPanier = (produit) => {
     setPanier((precedent) =>
@@ -31,13 +33,27 @@ const App = () => {
     );
   };
 
+  const produitsAffiches =
+    categorie === "tous"
+      ? produits
+      : produits.filter((produit) => produit.category === categorie);
+
   return (
     <div className="app">
       <Header nombreArticles={panier.length} />
+
       <main>
+        <Section titre="Catégories">
+          <CategoryFilter
+            categories={categories}
+            categorieActive={categorie}
+            onChoisir={setCategorie}
+          />
+        </Section>
+
         <Section titre="Nos produits">
           <ProductList
-            produits={produits}
+            produits={produitsAffiches}
             favoris={favoris}
             onAjouter={ajouterAuPanier}
             onBasculerFavori={basculerFavori}
@@ -48,6 +64,7 @@ const App = () => {
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />
         </Section>
       </main>
+
       <Footer />
     </div>
   );
