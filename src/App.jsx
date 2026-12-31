@@ -1,11 +1,23 @@
-import { useState } from 'react'
 
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import ProductCard from "./components/ProductCard.jsx";
+import "./App.css";
 
+const App = () => {
+  return (
+    <div className="app">
+      <Header />
+      <main>
+        <div className="grille">
+          <ProductCard />
+          <ProductCard />
+          <ProductCard />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return <h1>Ma Boutique</h1>;
-}
-
-export default App
+export default App;
